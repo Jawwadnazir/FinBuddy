@@ -1,19 +1,10 @@
 import { createPortal } from "react-dom";
 
-function Portal() {
-  function handleSubmit(e) {
-    e.preventDefault();
-    console.dir(e.target);
-  }
-
+function Portal({ handleClick }) {
   return createPortal(
     <>
-      <section>
-        <form
-          action=""
-          className="flex flex-col gap-3 px-4 py-6"
-          onSubmit={handleSubmit}
-        >
+      <section className="bg-white">
+        <form action="" className="flex flex-col gap-4 px-4 py-6">
           <input type="text" placeholder="Title" name="title" />
           <div>
             <input type="number" placeholder="Amount" name="amount" />
@@ -26,7 +17,13 @@ function Portal() {
             </select>
           </div>
           <input type="date" name="date" id="date" />
-          <button>Submit</button>
+
+          <div className="flex justify-evenly *:rounded *:px-2 *:py-1">
+            <button className="bg-green-600 text-white">Submit</button>
+            <button className="bg-red-600 text-white" onClick={handleClick}>
+              Cancel
+            </button>
+          </div>
         </form>
       </section>
     </>,

@@ -1,17 +1,30 @@
 import { Route, Routes } from "react-router-dom";
 import Dashboard from "./components/Dashboard";
 import Navigation from "./components/Navigation";
+import { useState } from "react";
 
 function App() {
+  const [formDisplay, setFormDisplay] = useState(false);
   return (
     <>
-      <section className="flex h-full gap-4">
-        <Navigation />
-        <section className="shrink grow-2 p-5">
+      <section className="flex h-full">
+        <div className=" bg-[#F6F7FB] gap-2">
+          <Navigation />
+        </div>
+
+        <div className="shrink-6 grow-6">
           <Routes>
-            <Route path="dashboard" element={<Dashboard />} />
+            <Route
+              path="dashboard"
+              element={
+                <Dashboard
+                  formDisplay={formDisplay}
+                  setFormDisplay={setFormDisplay}
+                />
+              }
+            />
           </Routes>
-        </section>
+        </div>
       </section>
     </>
   );

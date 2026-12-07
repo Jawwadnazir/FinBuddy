@@ -3,16 +3,25 @@ import { IoMdTrendingDown } from "react-icons/io";
 import { IoMdTrendingUp } from "react-icons/io";
 import { IoWalletOutline } from "react-icons/io5";
 import Portal from "./Portal";
-function Dashboard() {
+function Dashboard({ formDisplay, setFormDisplay }) {
+  function handleClick() {
+    setFormDisplay((pre) => !pre);
+  }
+
   return (
     <>
-      <section className="flex flex-col gap-2">
-        <div className="flex justify-between">
+      <section className="flex flex-col gap-2 px-4 py-4">
+        <div className="flex justify-between py-4">
           <span className="text-2xl">Dashboard</span>
-          <button className="bg-green-700 px-2 py-1 text-white">Add</button>
+          <button
+            className="rounded bg-green-700 px-3 py-1 text-white"
+            onClick={handleClick}
+          >
+            Add
+          </button>
         </div>
-        <Portal />
-        <div className="p-20px flex gap-5">
+        {formDisplay ? <Portal handleClick={handleClick} /> : null}
+        <div className="p-20px flex justify-evenly items-center">
           <DisplayStats
             transactionType={"Income"}
             icon={<IoMdTrendingUp />}
@@ -28,7 +37,7 @@ function Dashboard() {
           />
 
           <DisplayStats
-            transactionType={"Income"}
+            transactionType={"Net"}
             icon={<IoWalletOutline />}
             amount={"2000"}
             currency={"pkr"}
