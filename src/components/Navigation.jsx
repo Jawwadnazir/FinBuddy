@@ -4,14 +4,13 @@ import { IoIosWallet } from "react-icons/io";
 function Navigation() {
   return (
     <>
-      <section className=" flex flex-col h-full py-4 px-6">
-
+      <section className="flex h-full flex-col px-8 py-4">
         <div className="flex flex-row items-center gap-2">
           <IoIosWallet />
           <span>FinBuddy</span>
         </div>
 
-        <div className="flex flex-col gap-2 py-4 px-2">
+        <div className="flex flex-col gap-2 px-2 py-4">
           <Link to={"/dashboard"}>Dashboard</Link>
           <Link to={"/transactions"}>Transactions</Link>
         </div>

@@ -7,7 +7,7 @@ function DisplayStats({ transactionType, icon, amount, currency }) {
 
   return (
     <>
-      <div className=" basis-[200px] shrink bg-[#F6F7FB] p-5 border-none rounded-2xl">
+      <div className=" basis-50 shrink bg-[#F6F7FB] p-5 border-none rounded-2xl">
         <div className="flex justify-between items-center">
           <h2>{transactionType}</h2>
           {icon}
