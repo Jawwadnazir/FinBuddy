@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 
-function Portal({ handleClick, setAllTransactions }) {
+function Portal({
+  handleClick,
+  setAllTransactions,
+  setAccountBalance,
+}) {
   const [errors, setErrors] = useState({});
 
   function validateData(data) {
@@ -41,6 +45,15 @@ function Portal({ handleClick, setAllTransactions }) {
     };
 
     if (Object.keys(validateData(data)).length) return;
+
+    if (data.type == "expense") {
+      setAccountBalance((pre) => pre - Number(data.amount));
+    }
+
+    if (data.type == "income") {
+      setAccountBalance((pre) => pre + Number(data.amount));
+    }
+
     setAllTransactions((pre) => [...pre, { ...data, id: crypto.randomUUID() }]);
   }
 

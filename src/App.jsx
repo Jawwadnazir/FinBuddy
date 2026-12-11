@@ -7,6 +7,7 @@ import Transactions from "./components/Transactions";
 function App() {
   const [formDisplay, setFormDisplay] = useState(false);
   const [allTransaction, setAllTransaction] = useState([]);
+  const [accountBalance, setAccountBalance] = useState(0);
   console.log(allTransaction);
   return (
     <>
@@ -24,12 +25,14 @@ function App() {
                   formDisplay={formDisplay}
                   setFormDisplay={setFormDisplay}
                   setAllTransactions={setAllTransaction}
-                  all={allTransaction}
+                  allTransaction={allTransaction}
+                  setAccountBalance={setAccountBalance}
+                  accountBalance={accountBalance}
                 />
               }
             />
 
-            <Route path="transactions" element={<Transactions />} />
+            <Route path="transactions" element={<Transactions allTransaction={allTransaction} />} />
           </Routes>
         </div>
       </section>
